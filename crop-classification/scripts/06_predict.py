@@ -8,6 +8,7 @@ reconstructed automatically at prediction time from the raw monthly columns.
 Usage:
     python 06_predict.py --model models/catboost/model.joblib --features data/sentinel2_features_new.csv
     python 06_predict.py --model models/catboost_one_vs_rest --features data/sentinel2_features_new.csv
+    python 06_predict.py --model models/field_binary/model.joblib --features data/sentinel2_features.csv --crop wheat
 """
 import argparse
 import json
@@ -119,19 +120,36 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=f"{MODEL_DIR}/decision_tree/model.joblib")
     parser.add_argument("--features", required=True)
+    parser.add_argument("--crop", help="Return the yes/no decision for one crop from a field-binary bundle.")
     parser.add_argument("--output", default=f"{DATA_DIR}/predictions.csv")
     args = parser.parse_args()
 
-    df = pd.read_csv(args.features)
+    df = pd.read_csv(args.features, dtype={"pid": str})
     if os.path.isdir(args.model):
+        if args.crop:
+            parser.error("--crop requires the field-binary model.joblib file.")
         out = predict_one_vs_rest(args.model, df)
     else:
         bundle = joblib.load(args.model)
-        out = predict_single_model(bundle, df)
+        if "field_rules" in bundle:
+            from train_field_binary import predict_fields
+
+            try:
+                out = predict_fields(bundle, df, args.crop)
+            except ValueError as error:
+                parser.error(str(error))
+        elif args.crop:
+            parser.error("--crop requires a field-binary bundle.")
+        else:
+            out = predict_single_model(bundle, df)
 
     out.to_csv(args.output, index=False)
     print(f"Wrote {len(out)} predictions to {args.output}")
-    print(out["predicted_crop"].value_counts())
+    if "predicted_crop" in out:
+        print(out["predicted_crop"].value_counts())
+    else:
+        print("Fields classified positive per crop:")
+        print(out.filter(regex="^is_").sum())
 
 
 if __name__ == "__main__":

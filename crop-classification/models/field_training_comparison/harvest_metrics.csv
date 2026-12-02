@@ -1,0 +1,9 @@
+model,crop,fields,correct,positives,detected,false_alarms,accuracy,recall
+expanded,barley,69,50,13,0,6,0.7246376811594203,0.0
+expanded,canola,69,69,18,18,0,1.0,1.0
+expanded,peas,69,67,7,5,0,0.9710144927536232,0.7142857142857143
+expanded,wheat,69,41,7,7,28,0.5942028985507246,1.0
+original,barley,69,56,13,0,0,0.8115942028985508,0.0
+original,canola,69,67,18,16,0,0.9710144927536232,0.8888888888888888
+original,peas,69,67,7,7,2,0.9710144927536232,1.0
+original,wheat,69,47,7,7,22,0.6811594202898551,1.0
