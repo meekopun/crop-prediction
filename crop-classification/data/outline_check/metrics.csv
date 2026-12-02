@@ -1,0 +1,17 @@
+cohort,geometry,crop,fields,correct,positives,detected,false_alarms
+all_years,candidate,barley,46,35,7,0,4
+all_years,candidate,wheat,46,28,5,5,18
+all_years,candidate,canola,46,46,12,12,0
+all_years,candidate,peas,46,45,4,3,0
+all_years,quarter,barley,46,35,7,0,4
+all_years,quarter,wheat,46,27,5,5,19
+all_years,quarter,canola,46,46,12,12,0
+all_years,quarter,peas,46,45,4,3,0
+boundary_year_2023,candidate,barley,9,6,1,0,2
+boundary_year_2023,candidate,wheat,9,7,0,0,2
+boundary_year_2023,candidate,canola,9,9,4,4,0
+boundary_year_2023,candidate,peas,9,9,0,0,0
+boundary_year_2023,quarter,barley,9,6,1,0,2
+boundary_year_2023,quarter,wheat,9,6,0,0,3
+boundary_year_2023,quarter,canola,9,9,4,4,0
+boundary_year_2023,quarter,peas,9,9,0,0,0

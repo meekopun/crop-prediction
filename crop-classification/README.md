@@ -170,6 +170,9 @@ Engine export times, plus a need to increase the training sample size in step
 
 ## December 2 field classifier checkpoint
 
+The [2025 season and farm boundary test](docs/FIELD_SEASON_AND_BOUNDARY_TEST.md)
+reports the subsequent comparison of both frozen models.
+
 The tag `crop-binary-baseline-2026-12-02` contains the original and expanded
 Lethbridge models and aggregate metrics for the 2024 township and Beaverlodge
 comparisons. To open the checkpoint
